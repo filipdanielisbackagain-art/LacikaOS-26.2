@@ -4,15 +4,16 @@
 
 | Area | Status | Next evidence required |
 |---|---|---|
-| Device identification | Initial target recorded | Confirm exact board/SoC and hardware revisions |
-| Boot chain | Not researched fully | Collect bootloader and boot-image details |
+| Device identification | Live Android properties and CPU inventory collected | Device-tree compatible strings and independent source cross-check |
+| SoC/platform | Android reports `ro.soc.model=SM7150`, `ro.board.platform=sm6150`, hardware `SDMMAGPIE` | Map platform naming to exact SoC/board sources |
+| Boot chain | Partial boot properties collected; unlocked, slot `_b`, dynamic partitions enabled | Inspect boot/vendor_boot images, boot header, DTB/DTBO and handoff |
 | XNU source | Research pending | Pin a public upstream revision and inspect ARM64 platform support |
 | Kernel build | Not started | Reproducible toolchain and supported target |
-| Display / GPU | Not started | Hardware documentation and driver feasibility |
-| Touchscreen / input | Not started | Controller identification and driver plan |
-| Audio | Not started | Codec/routing inventory |
-| Wi-Fi / Bluetooth | Not started | Chipset and firmware inventory |
-| Storage / USB | Not started | Controller and boot integration plan |
+| Display / GPU | Not started | Identify panel and Adreno integration feasibility |
+| Touchscreen / input | Not started | Identify controller and interrupt/bus connection |
+| Audio | Not started | Identify codec, DSP and routing |
+| Wi-Fi / Bluetooth | Not started | Identify chipset, firmware and bus |
+| Storage / USB | Partial: UFS controller path property observed | Identify controller integration and boot storage path |
 | System services | Not started | Public Darwin component dependency audit |
 | Boot test | Not started | Safe test image and recovery procedure |
 
