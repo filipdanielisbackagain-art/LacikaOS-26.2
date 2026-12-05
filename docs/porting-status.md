@@ -4,8 +4,8 @@
 
 | Area | Status | Next evidence required |
 |---|---|---|
-| Device identification | Live Android properties and CPU inventory collected | Device-tree compatible strings and independent source cross-check |
-| SoC/platform | Android reports `ro.soc.model=SM7150`, `ro.board.platform=sm6150`, hardware `SDMMAGPIE` | Map platform naming to exact SoC/board sources |
+| Device identification | Live Android properties, CPU inventory, and labelled Qualcomm sysfs identity collected | Device-tree compatible strings and independent source cross-check |
+| SoC/platform | Android reports `ro.soc.model=SM7150`, `ro.board.platform=sm6150`; sysfs reports `SM7150`, machine `SDMMAGPIE`, SoC ID `365`, revision `1.0`, platform `IDP` | Map platform naming, PMIC values, and board identity to exact matching kernel/device-tree sources |
 | Boot chain | Partial boot properties collected; unlocked, slot `_b`, dynamic partitions enabled | Inspect boot/vendor_boot images, boot header, DTB/DTBO and handoff |
 | XNU source | Research pending | Pin a public upstream revision and inspect ARM64 platform support |
 | Kernel build | Not started | Reproducible toolchain and supported target |
