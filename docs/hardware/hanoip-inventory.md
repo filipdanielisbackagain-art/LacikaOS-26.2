@@ -1,6 +1,6 @@
 # Hanoip live hardware inventory
 
-Collected from the user's Motorola Moto G60 XT2135-2 using the read-only Termux script `tools/collect-device-info.sh`.
+Collected from the user's Motorola Moto G60 XT2135-2 using the read-only Termux script `tools/collect-device-info.sh` and labelled sysfs reads.
 
 This is a sanitized summary, not a complete raw device dump. Unique device identifiers are intentionally excluded.
 
@@ -35,6 +35,27 @@ This is a sanitized summary, not a complete raw device dump. Unique device ident
 - `ro.boot.dtbo_idx=1`
 - `ro.boot.hardware.revision=pvt`
 - Hardware string from `/proc/cpuinfo`: `Qualcomm Technologies, Inc SDMMAGPIE`
+
+## Qualcomm sysfs identity
+
+Read-only values from `/sys/devices/soc0`:
+
+| Attribute | Reported value |
+|---|---|
+| `family` | `Snapdragon` |
+| `machine` | `SDMMAGPIE` |
+| `soc_id` | `365` |
+| `revision` | `1.0` |
+| `chip_name` | `SM7150` |
+| `chip_family` | `0x60` |
+| `hw_platform` | `IDP` |
+| `platform_version` | `65536` |
+| `platform_subtype` | `Unknown` |
+| `platform_subtype_id` | `0` |
+| `pmic_model` | `65576` |
+| `pmic_die_revision` | `131072` |
+
+These are raw kernel-exposed identifiers. Numeric PMIC and platform values are retained as reported; their human-readable meanings have not yet been independently mapped. `IDP` is recorded as the sysfs value and should not be over-interpreted as a retail board identity without source confirmation. The sysfs `serial_number` attribute was permission denied and is intentionally not collected.
 
 ## CPU
 
