@@ -1,21 +1,12 @@
-# Build output
-out/
-build/
-dist/
+build/*
+!build/.gitkeep
+
 *.o
 *.a
 *.so
-*.dylib
-*.elf
-*.bin
-*.img
-*.zip
-
-# Tooling and local state
-.cache/
-.idea/
-.vscode/
-.DS_Store
-*.log
 *.tmp
-.env
+*.log
+
+.DS_Store
+.vscode/
+.idea/
