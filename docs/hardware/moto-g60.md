@@ -30,13 +30,15 @@ Important observations:
 - `ro.boot.dynamic_partitions=true`.
 - Boot device properties identify UFS controller `soc/1d84000.ufshc`.
 - `ro.boot.dtb_idx=0`, `ro.boot.dtbo_idx=1`.
+- The `/sys/devices/soc0` interface reports family `Snapdragon`, machine `SDMMAGPIE`, SoC ID `365`, revision `1.0`, chip name `SM7150`, chip family `0x60`, and hardware platform `IDP`.
+- The same interface reports platform version `65536`, subtype `Unknown`, subtype ID `0`, PMIC model `65576`, and PMIC die revision `131072`. These numeric values are preserved verbatim; their precise meanings remain to be mapped against matching kernel/device sources.
 - Android userspace could not read device-tree files or partition symlinks due to permissions. The block-device sysfs glob also returned no entries in this Termux context.
 
 ## Porting implications
 
 The target is the **SM7150 family**, not the Snapdragon 778G / SC7280 platform used by the HakiOS POCO X5 Pro reference device. Do not copy its SoC, board, memory map, firmware assumptions, or device-specific drivers into hanoip.
 
-Note that Android reports `ro.board.platform=sm6150` while `ro.soc.model=SM7150`. Keep both raw values in the device profile; do not normalize or replace one with the other without checking the matching Qualcomm and device-tree sources.
+Note that Android reports `ro.board.platform=sm6150` while `ro.soc.model=SM7150`, and sysfs reports machine `SDMMAGPIE`. Keep all three raw values in the device profile; do not normalize or replace one with another without checking matching Qualcomm and device-tree sources.
 
 XNU's ARM64 support by itself does not provide the Moto G60's boot chain, interrupt controller setup, timers, memory management integration, display, GPU, storage, or peripheral drivers. These must be independently investigated and implemented.
 
@@ -44,6 +46,7 @@ XNU's ARM64 support by itself does not provide the Moto G60's boot chain, interr
 
 - [x] Capture Android build properties and build fingerprint
 - [x] Capture CPU information and device-reported SoC/platform properties
+- [x] Capture labelled Qualcomm `/sys/devices/soc0` identity attributes
 - [ ] Capture device-tree model and compatible strings
 - [ ] Identify display panel, touch controller, audio codec, Wi-Fi/Bluetooth chipset, cameras, and sensors
 - [ ] Record partition names and sizes without writing to partitions
